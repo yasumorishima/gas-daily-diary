@@ -134,6 +134,7 @@ clasp open
 |---------|----------|------|
 | **Mobile App** | Flutter (Android) | [diary-app-flutter](https://github.com/yasumorishima/diary-app-flutter) / [Google Play](https://play.google.com/store/apps/details?id=com.diary.daily) |
 | **Web App** | Google Apps Script | This repository |
+| **Web App source** | Google Apps Script | [gas-daily-diary-src](https://github.com/yasumorishima/gas-daily-diary-src) 🔒 *(private)* |
 
 ## 📄 License
 
