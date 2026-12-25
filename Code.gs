@@ -404,6 +404,7 @@ function getPastEntriesForDate(targetDate) {
         Logger.log('getPastEntriesForDate: マッチ！ 年=' + data[i][1]);
         // 全てのフィールドを文字列として確実に返す
         pastEntries.push({
+          sortYear: rowYear,
           year: String(data[i][1] || ''),
           dayOfWeek: String(data[i][3] || ''),
           content: String(data[i][4] || ''),
@@ -416,7 +417,9 @@ function getPastEntriesForDate(targetDate) {
     Logger.log('getPastEntriesForDate: 見つかった件数 = ' + pastEntries.length);
 
     // 返す前の最終チェック
-    const result = pastEntries.reverse(); // 新しい順に
+    // 新しい年から順に。シートの並びには頼らない（saveDiary は降順、手で足した行は末尾になる）
+    pastEntries.sort((a, b) => b.sortYear - a.sortYear);
+    const result = pastEntries.map(({ sortYear, ...entry }) => entry);
     Logger.log('getPastEntriesForDate: return直前のresult.length = ' + result.length);
     Logger.log('getPastEntriesForDate: 正常終了、returnします');
     return result;
